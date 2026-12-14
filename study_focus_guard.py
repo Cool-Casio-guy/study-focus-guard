@@ -1,4 +1,3 @@
-#! E:\5.Boy\python\study_focus\venv\Scripts\python.exe
 
 """
 Study Focus Guard (Bảo Vệ Sự Tập Trung Học Tập)
