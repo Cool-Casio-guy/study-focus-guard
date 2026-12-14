@@ -1,3 +1,5 @@
+#! E:\5.Boy\python\study_focus\venv\Scripts\python.exe
+
 """
 Study Focus Guard (Bảo Vệ Sự Tập Trung Học Tập)
 ================================================
@@ -44,11 +46,24 @@ except ImportError:
 
 POLL_INTERVAL_MS = 1500
 POPUP_TITLE_PREFIX = "Focus Guard"
+IGNORED_TITLES = (
+    "program manager",
+    "microsoft text input application",
+    "windows input experience",
+)
 
 
 def get_titles():
-    """Trả về tất cả tiêu đề cửa sổ hiện tại (không rỗng)."""
-    return [t for t in gw.getAllTitles() if t.strip()]
+    """Trả về tiêu đề cửa sổ hiện tại, bỏ qua cửa sổ hệ thống."""
+    titles = []
+    for t in gw.getAllTitles():
+        low = t.strip().lower()
+        if not low:
+            continue
+        if low in IGNORED_TITLES or low.endswith(".exe"):
+            continue  # cửa sổ hệ thống hoặc chính console của chương trình
+        titles.append(t)
+    return titles
 
 
 def matches_whitelist(title, whitelist_snapshot):
